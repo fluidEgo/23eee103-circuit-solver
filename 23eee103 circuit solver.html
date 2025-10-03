@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Circuit Solver</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .theorem-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            transition: transform 0.2s;
+        }
+        .theorem-card:hover {
+            transform: translateY(-5px);
+        }
+        .btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #4338ca;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.3);
+        }
+        .solution {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+            border-left: 4px solid #4f46e5;
+        }
+        .circuit-svg {
+            width: 100%;
+            max-width: 400px;
+            margin: 1rem auto;
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-900">Electrical Circuit Problem Solver</h1>
+            <p class="text-lg text-gray-600 mt-2">Practice problems similar to your assignment!</p>
+        </header>
+
+        <main>
+            <!-- Superposition Theorem Section -->
+            <section id="superposition" class="theorem-card">
+                <h2 class="text-2xl font-semibold mb-2 text-indigo-700">1. Superposition Theorem</h2>
+                <p class="mb-4 text-gray-600">This theorem helps analyze circuits with multiple independent sources by calculating the effect of each source individually and then summing the results. To find a voltage or current, only one source is active at a time, while others are turned off (voltage sources are shorted, current sources are opened).</p>
+                
+                <!-- Circuit Diagram for Superposition -->
+                <svg viewBox="0 0 400 200" class="circuit-svg" aria-labelledby="superposition-title">
+                    <title id="superposition-title">Circuit for Superposition Theorem</title>
+                    <line x1="20" y1="100" x2="60" y2="100" stroke="black" stroke-width="2"/>
+                    <circle cx="80" cy="100" r="20" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="75" y="95" font-size="12px">+</text><text x="75" y="112" font-size="12px">-</text>
+                    <text id="sup-v1-label" x="73" y="130" font-size="12px">V1</text>
+                    <line x1="100" y1="100" x2="120" y2="100" stroke="black" stroke-width="2"/>
+                    <rect x="120" y="95" width="40" height="10" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="sup-r1-label" x="135" y="90" font-size="12px">R1</text>
+                    <line x1="160" y1="100" x2="240" y2="100" stroke="black" stroke-width="2"/>
+                    <line x1="240" y1="100" x2="240" y2="60" stroke="black" stroke-width="2"/>
+                    <rect x="235" y="60" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="sup-r2-label" x="250" y="85" font-size="12px">R2</text>
+                    <text x="220" y="55" font-size="12px">(+)</text>
+                    <text x="218" y="115" font-size="12px">Vo</text>
+                    <text x="220" y="130" font-size="12px">(-)</text>
+                    <line x1="240" y1="100" x2="240" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="240" y1="140" x2="380" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="160" y1="100" x2="160" y2="40" stroke="black" stroke-width="2"/>
+                    <circle cx="160" cy="40" r="15" fill="none" stroke="black" stroke-width="2"/>
+                    <line x1="160" y1="25" x2="160" y2="55" stroke="black" stroke-width="2" transform="rotate(90 160 40)"/>
+                    <text id="sup-i1-label" x="180" y="45" font-size="12px">I1</text>
+                    <line x1="160" y1="40" x2="240" y2="40" stroke="black" stroke-width="2"/>
+                    <line x1="240" y1="40" x2="240" y2="60" stroke="black" stroke-width="2"/>
+                    <line x1="20" y1="100" x2="20" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="20" y1="140" x2="380" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="380" y1="140" x2="380" y2="100" stroke="black" stroke-width="2"/>
+                    <line x1="380" y1="100" x2="340" y2="100" stroke="black" stroke-width="2"/>
+                    <rect x="300" y="95" width="40" height="10" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="sup-r3-label" x="315" y="90" font-size="12px">R3</text>
+                    <line x1="300" y1="100" x2="240" y2="100" stroke="black" stroke-width="2"/>
+                </svg>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <div><label for="sup-v1">Voltage V1 (V):</label><input id="sup-v1" type="number" value="18"></div>
+                    <div><label for="sup-i1">Current I1 (A):</label><input id="sup-i1" type="number" value="6"></div>
+                    <div><label for="sup-r1">Resistor R1 (Ω):</label><input id="sup-r1" type="number" value="2"></div>
+                    <div><label for="sup-r2">Resistor R2 (Ω) (Vo):</label><input id="sup-r2" type="number" value="1"></div>
+                    <div><label for="sup-r3">Resistor R3 (Ω):</label><input id="sup-r3" type="number" value="4"></div>
+                </div>
+                <button onclick="solveSuperposition()" class="btn mt-6">Calculate Vo</button>
+                <div id="superposition-solution" class="solution hidden"></div>
+            </section>
+
+            <!-- Thevenin's Theorem Section -->
+            <section id="thevenin" class="theorem-card">
+                <h2 class="text-2xl font-semibold mb-2 text-teal-700">2. Thevenin's Theorem</h2>
+                <p class="mb-4 text-gray-600">This theorem simplifies a complex linear circuit into a single voltage source (Vth) in series with a single resistor (Rth). Vth is the open-circuit voltage at the terminals, and Rth is the equivalent resistance seen from the terminals with independent sources turned off.</p>
+                
+                <svg viewBox="0 0 400 200" class="circuit-svg" aria-labelledby="thevenin-title">
+                    <title id="thevenin-title">Circuit for Thevenin's Theorem</title>
+                    <line x1="20" y1="100" x2="60" y2="100" stroke="black" stroke-width="2"/>
+                    <circle cx="80" cy="100" r="20" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="75" y="95" font-size="12px">+</text><text x="75" y="112" font-size="12px">-</text>
+                    <text id="th-v1-label" x="73" y="130" font-size="12px">V1</text>
+                    <line x1="100" y1="100" x2="140" y2="100" stroke="black" stroke-width="2"/>
+                    <rect x="140" y="95" width="40" height="10" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="th-r1-label" x="155" y="90" font-size="12px">R1</text>
+                    <line x1="180" y1="100" x2="220" y2="100" stroke="black" stroke-width="2"/>
+                    <line x1="220" y1="100" x2="220" y2="60" stroke="black" stroke-width="2"/>
+                    <rect x="215" y="60" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="th-r2-label" x="230" y="85" font-size="12px">R2</text>
+                    <line x1="220" y1="100" x2="220" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="20" y1="100" x2="20" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="20" y1="140" x2="220" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="220" y1="100" x2="300" y2="100" stroke="black" stroke-width="2"/>
+                    <line x1="300" y1="100" x2="300" y2="60" stroke="black" stroke-width="2"/>
+                    <circle cx="300" cy="60" r="15" fill="none" stroke="black" stroke-width="2"/>
+                    <line x1="300" y1="45" x2="300" y2="75" stroke="black" stroke-width="2" transform="rotate(90 300 60)"/>
+                    <text id="th-i1-label" x="320" y="65" font-size="12px">I1</text>
+                    <line x1="300" y1="60" x2="300" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="220" y1="140" x2="300" y2="140" stroke="black" stroke-width="2"/>
+                    <line x1="300" y1="100" x2="340" y2="100" stroke="black" stroke-width="2"/>
+                    <circle cx="350" cy="100" r="3" fill="black"/>
+                    <text x="360" y="105" font-size="16px">a</text>
+                    <line x1="300" y1="140" x2="340" y2="140" stroke="black" stroke-width="2"/>
+                    <circle cx="350" cy="140" r="3" fill="black"/>
+                    <text x="360" y="145" font-size="16px">b</text>
+                </svg>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <div><label for="th-v1">Voltage V1 (V):</label><input id="th-v1" type="number" value="12"></div>
+                    <div><label for="th-i1">Current I1 (A):</label><input id="th-i1" type="number" value="3"></div>
+                    <div><label for="th-r1">Resistor R1 (Ω):</label><input id="th-r1" type="number" value="5"></div>
+                    <div><label for="th-r2">Resistor R2 (Ω):</label><input id="th-r2" type="number" value="10"></div>
+                </div>
+                <button onclick="solveThevenin()" class="btn mt-6 bg-teal-600 hover:bg-teal-700">Calculate Vth & Rth</button>
+                <div id="thevenin-solution" class="solution hidden border-teal-600"></div>
+            </section>
+
+            <!-- Norton's Theorem Section -->
+            <section id="norton" class="theorem-card">
+                <h2 class="text-2xl font-semibold mb-2 text-rose-700">3. Norton's Theorem</h2>
+                <p class="mb-4 text-gray-600">This theorem simplifies a complex linear circuit into a single current source (In) in parallel with a single resistor (Rn). In is the short-circuit current through the terminals, and Rn is the same as the Thevenin resistance (Rth).</p>
+
+                <svg viewBox="0 0 400 200" class="circuit-svg" aria-labelledby="norton-title">
+                     <title id="norton-title">Circuit for Norton's Theorem</title>
+                     <line x1="20" y1="100" x2="60" y2="100" stroke="black" stroke-width="2"/>
+                     <circle cx="80" cy="100" r="20" fill="none" stroke="black" stroke-width="2"/>
+                     <text x="75" y="95" font-size="12px">+</text><text x="75" y="112" font-size="12px">-</text>
+                     <text id="nt-v1-label" x="73" y="130" font-size="12px">V1</text>
+                     <line x1="100" y1="100" x2="140" y2="100" stroke="black" stroke-width="2"/>
+                     <line x1="140" y1="100" x2="140" y2="60" stroke="black" stroke-width="2"/>
+                     <rect x="135" y="60" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                     <text id="nt-r1-label" x="150" y="85" font-size="12px">R1</text>
+                     <line x1="140" y1="100" x2="140" y2="140" stroke="black" stroke-width="2"/>
+                     <line x1="20" y1="100" x2="20" y2="140" stroke="black" stroke-width="2"/>
+                     <line x1="20" y1="140" x2="340" y2="140" stroke="black" stroke-width="2"/>
+                     <line x1="140" y1="60" x2="220" y2="60" stroke="black" stroke-width="2"/>
+                     <circle cx="220" cy="60" r="15" fill="none" stroke="black" stroke-width="2"/>
+                     <line x1="220" y1="45" x2="220" y2="75" stroke="black" stroke-width="2" transform="rotate(90 220 60)"/>
+                     <text id="nt-i1-label" x="240" y="65" font-size="12px">I1</text>
+                     <line x1="220" y1="60" x2="280" y2="60" stroke="black" stroke-width="2"/>
+                     <rect x="280" y="55" width="40" height="10" stroke="black" stroke-width="2" fill="white"/>
+                     <text id="nt-r2-label" x="295" y="50" font-size="12px">R2</text>
+                     <line x1="320" y1="60" x2="340" y2="60" stroke="black" stroke-width="2"/>
+                     <circle cx="350" cy="60" r="3" fill="black"/>
+                     <text x="360" y="65" font-size="16px">a</text>
+                     <line x1="340" y1="60" x2="340" y2="140" stroke="black" stroke-width="2"/>
+                     <circle cx="350" cy="140" r="3" fill="black"/>
+                     <text x="360" y="145" font-size="16px">b</text>
+                </svg>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                    <div><label for="nt-v1">Voltage V1 (V):</label><input id="nt-v1" type="number" value="180"></div>
+                    <div><label for="nt-i1">Current I1 (A):</label><input id="nt-i1" type="number" value="3"></div>
+                    <div><label for="nt-r1">Resistor R1 (Ω):</label><input id="nt-r1" type="number" value="40"></div>
+                    <div><label for="nt-r2">Resistor R2 (Ω):</label><input id="nt-r2" type="number" value="20"></div>
+                </div>
+                <button onclick="solveNorton()" class="btn mt-6 bg-rose-600 hover:bg-rose-700">Calculate In & Rn</button>
+                <div id="norton-solution" class="solution hidden border-rose-600"></div>
+            </section>
+            
+            <!-- Mesh Analysis Section -->
+            <section id="mesh" class="theorem-card">
+                <h2 class="text-2xl font-semibold mb-2 text-purple-700">4. Mesh Analysis</h2>
+                <p class="mb-4 text-gray-600">Mesh analysis uses Kirchhoff's Voltage Law (KVL) to find unknown currents in a circuit. By defining a current for each "mesh" or loop, a set of simultaneous equations can be written and solved to determine these currents.</p>
+
+                <svg viewBox="0 0 400 200" class="circuit-svg" aria-labelledby="mesh-title">
+                    <title id="mesh-title">Circuit for Mesh Analysis</title>
+                    <path d="M 120 150 L 120 50 L 280 50 L 280 150 L 120 150 M 200 50 L 200 150" stroke="black" stroke-width="2" fill="none"/>
+                    <circle cx="120" cy="100" r="15" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="115" y="95" font-size="12px">+</text><text x="115" y="112" font-size="12px">-</text>
+                    <text id="mesh-v1-label" x="80" y="105" font-size="12px">V1</text>
+                    <rect x="155" y="45" width="40" height="10" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="mesh-r1-label" x="170" y="40" font-size="12px">R1</text>
+                    <rect x="195" y="100" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="mesh-r2-label" x="210" y="125" font-size="12px">R2</text>
+                    <rect x="220" y="45" width="40" height="10" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="mesh-r3-label" x="235" y="40" font-size="12px">R3</text>
+                    <circle cx="280" cy="100" r="15" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="275" y="95" font-size="12px">+</text><text x="275" y="112" font-size="12px">-</text>
+                    <text id="mesh-v2-label" x="300" y="105" font-size="12px">V2</text>
+                    <path d="M 150 100 A 20 20 0 1 1 170 100" stroke="blue" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+                    <polygon points="170,95 175,100 170,105" fill="blue"/>
+                    <text x="155" y="130" font-size="14px" fill="blue">I1</text>
+                    <path d="M 230 100 A 20 20 0 1 1 250 100" stroke="red" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+                    <polygon points="250,95 255,100 250,105" fill="red"/>
+                    <text x="235" y="130" font-size="14px" fill="red">I2</text>
+                </svg>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-4">
+                    <div><label for="mesh-v1">Voltage V1 (V):</label><input id="mesh-v1" type="number" value="10"></div>
+                    <div><label for="mesh-v2">Voltage V2 (V):</label><input id="mesh-v2" type="number" value="20"></div>
+                    <div><label for="mesh-r1">Resistor R1 (Ω):</label><input id="mesh-r1" type="number" value="2"></div>
+                    <div><label for="mesh-r2">Resistor R2 (Ω):</label><input id="mesh-r2" type="number" value="5"></div>
+                    <div><label for="mesh-r3">Resistor R3 (Ω):</label><input id="mesh-r3" type="number" value="4"></div>
+                </div>
+                <button onclick="solveMesh()" class="btn mt-6 bg-purple-600 hover:bg-purple-700">Calculate Mesh Currents</button>
+                <div id="mesh-solution" class="solution hidden border-purple-600"></div>
+            </section>
+            
+            <!-- Nodal Analysis Section -->
+            <section id="nodal" class="theorem-card">
+                <h2 class="text-2xl font-semibold mb-2 text-cyan-700">5. Nodal Analysis</h2>
+                <p class="mb-4 text-gray-600">Nodal analysis uses Kirchhoff's Current Law (KCL) to find unknown voltages at the "nodes" of a circuit. By defining the voltage at each essential node, a set of simultaneous equations can be solved to find these voltages.</p>
+
+                <svg viewBox="0 0 400 200" class="circuit-svg" aria-labelledby="nodal-title">
+                    <title id="nodal-title">Circuit for Nodal Analysis</title>
+                    <line x1="100" y1="50" x2="300" y2="50" stroke="black" stroke-width="2"/>
+                    <line x1="200" y1="50" x2="200" y2="90" stroke="black" stroke-width="2"/>
+                    <rect x="195" y="90" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="nodal-r2-label" x="210" y="115" font-size="12px">R2</text>
+                    <line x1="200" y1="130" x2="200" y2="150" stroke="black" stroke-width="2"/>
+                    <line x1="180" y1="150" x2="220" y2="150" stroke="black" stroke-width="2"/>
+                    <line x1="185" y1="155" x2="215" y2="155" stroke="black" stroke-width="2" transform="translate(0,2)"/>
+                    <line x1="190" y1="160" x2="210" y2="160" stroke="black" stroke-width="2" transform="translate(0,4)"/>
+                    
+                    <line x1="140" y1="50" x2="140" y2="90" stroke="black" stroke-width="2"/>
+                    <rect x="135" y="90" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="nodal-r1-label" x="110" y="115" font-size="12px">R1</text>
+                    <line x1="140" y1="130" x2="140" y2="150" stroke="black" stroke-width="2"/>
+                    <circle cx="140" cy="165" r="15" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="135" y="160" font-size="12px">+</text><text x="135" y="177" font-size="12px">-</text>
+                    <text id="nodal-vs1-label" x="130" y="190" font-size="12px">Vs1</text>
+                    <line x1="140" y1="180" x2="200" y2="180" stroke="black" stroke-width="2"/>
+                    <line x1="200" y1="150" x2="200" y2="180" stroke="black" stroke-width="2"/>
+                    
+                    <line x1="260" y1="50" x2="260" y2="90" stroke="black" stroke-width="2"/>
+                    <rect x="255" y="90" width="10" height="40" stroke="black" stroke-width="2" fill="white"/>
+                    <text id="nodal-r3-label" x="270" y="115" font-size="12px">R3</text>
+                    <line x1="260" y1="130" x2="260" y2="150" stroke="black" stroke-width="2"/>
+                    <circle cx="260" cy="165" r="15" fill="none" stroke="black" stroke-width="2"/>
+                    <text x="255" y="160" font-size="12px">+</text><text x="255" y="177" font-size="12px">-</text>
+                    <text id="nodal-vs2-label" x="250" y="190" font-size="12px">Vs2</text>
+                    <line x1="260" y1="180" x2="200" y2="180" stroke="black" stroke-width="2"/>
+                    
+                    <circle cx="200" cy="50" r="4" fill="black"/>
+                    <text x="205" y="45" font-size="14px" fill="blue">V1</text>
+                </svg>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mt-4">
+                    <div><label for="nodal-vs1">Voltage Vs1 (V):</label><input id="nodal-vs1" type="number" value="10"></div>
+                    <div><label for="nodal-vs2">Voltage Vs2 (V):</label><input id="nodal-vs2" type="number" value="5"></div>
+                    <div><label for="nodal-r1">Resistor R1 (Ω):</label><input id="nodal-r1" type="number" value="2"></div>
+                    <div><label for="nodal-r2">Resistor R2 (Ω):</label><input id="nodal-r2" type="number" value="4"></div>
+                    <div><label for="nodal-r3">Resistor R3 (Ω):</label><input id="nodal-r3" type="number" value="2"></div>
+                </div>
+                <button onclick="solveNodal()" class="btn mt-6 bg-cyan-600 hover:bg-cyan-700">Calculate Node Voltages</button>
+                <div id="nodal-solution" class="solution hidden border-cyan-600"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Helper function to get numeric value from input
+        function getValue(id) {
+            const val = parseFloat(document.getElementById(id).value);
+            // Update the SVG text label
+            const label = document.getElementById(id + '-label');
+            if(label) {
+                const unit = id.includes('-v') ? 'V' : (id.includes('-i') ? 'A' : 'Ω');
+                label.textContent = val + unit;
+            }
+            return isNaN(val) ? 0 : val;
+        }
+
+        // Helper to format numbers
+        function format(num) {
+            return Number(num.toFixed(3));
+        }
+        
+        // Initial setup to display default values on diagrams
+        function initDiagrams() {
+            document.querySelectorAll('input[type="number"]').forEach(input => {
+                const label = document.getElementById(input.id + '-label');
+                if(label) {
+                    const unit = input.id.includes('-v') ? 'V' : (input.id.includes('-i') ? 'A' : 'Ω');
+                    label.textContent = input.value + unit;
+                }
+            });
+        }
+        
+        window.onload = initDiagrams;
+
+        function solveSuperposition() {
+            const V1 = getValue('sup-v1');
+            const I1 = getValue('sup-i1');
+            const R1 = getValue('sup-r1');
+            const R2 = getValue('sup-r2');
+            const R3 = getValue('sup-r3');
+            const solutionDiv = document.getElementById('superposition-solution');
+
+            if (R1 <= 0 || R2 <= 0 || R3 <= 0) {
+                solutionDiv.innerHTML = `<p class="font-bold text-red-600">Error: Resistor values must be greater than zero.</p>`;
+                solutionDiv.classList.remove('hidden');
+                return;
+            }
+            
+            // Correct logic for the provided SVG:
+            // Step 1: V1 on, I1 off (open)
+            const V_o1 = V1 * R2 / (R1 + R2 + R3);
+            
+            // Step 2: I1 on, V1 off (short)
+            const I_R2 = I1 * R1 / (R1 + R2 + R3);
+            const V_o2 = I_R2 * R2;
+
+            const Vo_total = V_o1 + V_o2;
+
+            solutionDiv.innerHTML = `
+                <h3 class="font-semibold text-lg mb-2">Solution Steps:</h3>
+                <p class="mb-2"><strong>1. Considering Voltage Source V1 only (I1 open):</strong><br>
+                The resistors R1, R2, and R3 are in series. We use the voltage divider rule to find the voltage across R2 (Vo').<br>
+                Vo' = V1 * R2 / (R1 + R2 + R3)<br>
+                Vo' = ${V1}V * ${R2}Ω / (${R1}Ω + ${R2}Ω + ${R3}Ω) = <strong>${format(V_o1)} V</strong>
+                </p>
+                <p class="mb-2"><strong>2. Considering Current Source I1 only (V1 shorted):</strong><br>
+                The current I1 splits between two parallel branches: one with R1 and the other with R2 and R3 in series. We use the current divider rule to find the current through R2 (I_R2).<br>
+                I_R2 = I1 * R1 / (R1 + (R2 + R3))<br>
+                I_R2 = ${I1}A * ${R1}Ω / (${R1}Ω + ${R2}Ω + ${R3}Ω) = ${format(I_R2)} A<br>
+                Then, Vo'' = I_R2 * R2 = ${format(I_R2)}A * ${R2}Ω = <strong>${format(V_o2)} V</strong>
+                </p>
+                <p class="font-bold mt-4"><strong>Final Result:</strong><br>
+                Vo = Vo' + Vo'' = ${format(V_o1)} V + ${format(V_o2)} V = <span class="text-indigo-700 text-xl">${format(Vo_total)} V</span>
+                </p>
+            `;
+            solutionDiv.classList.remove('hidden');
+        }
+
+        function solveThevenin() {
+            const V1 = getValue('th-v1');
+            const I1 = getValue('th-i1');
+            const R1 = getValue('th-r1');
+            const R2 = getValue('th-r2');
+            const solutionDiv = document.getElementById('thevenin-solution');
+
+            if (R1 <= 0 || R2 <= 0) {
+                solutionDiv.innerHTML = `<p class="font-bold text-red-600">Error: Resistor values must be greater than zero.</p>`;
+                solutionDiv.classList.remove('hidden');
+                return;
+            }
+
+            const Rth = (R1 * R2) / (R1 + R2);
+            const Vth = (I1 + V1/R1) * Rth;
+
+            solutionDiv.innerHTML = `
+                <h3 class="font-semibold text-lg mb-2">Solution Steps:</h3>
+                <p class="mb-2"><strong>1. Calculate Thevenin Resistance (Rth):</strong><br>
+                Turn off independent sources: V1 becomes a short circuit, I1 becomes an open circuit.
+                Looking into terminals a-b, we see R1 in parallel with R2.<br>
+                Rth = (R1 * R2) / (R1 + R2)<br>
+                Rth = (${R1}Ω * ${R2}Ω) / (${R1}Ω + ${R2}Ω) = <strong>${format(Rth)} Ω</strong>
+                </p>
+                <p class="mb-2"><strong>2. Calculate Thevenin Voltage (Vth):</strong><br>
+                Vth is the open-circuit voltage across a-b (Vab). Let's use Nodal Analysis on the top node (Vx). Vth will be equal to Vx.<br>
+                KCL at node Vx: (Vx - V1)/R1 + Vx/R2 - I1 = 0<br>
+                Solving for Vx: Vx = (I1 + V1/R1) * Rth<br>
+                Vth = Vx = (${I1}A + ${V1}V/${R1}Ω) * ${format(Rth)}Ω = <strong>${format(Vth)} V</strong>
+                </p>
+                <p class="font-bold mt-4"><strong>Final Result:</strong><br>
+                Thevenin Voltage (Vth) = <span class="text-teal-700 text-xl">${format(Vth)} V</span><br>
+                Thevenin Resistance (Rth) = <span class="text-teal-700 text-xl">${format(Rth)} Ω</span>
+                </p>
+            `;
+            solutionDiv.classList.remove('hidden');
+        }
+
+        function solveNorton() {
+            const V1 = getValue('nt-v1');
+            const I1 = getValue('nt-i1');
+            const R1 = getValue('nt-r1');
+            const R2 = getValue('nt-r2');
+            const solutionDiv = document.getElementById('norton-solution');
+
+            if (R1 <= 0 || R2 <= 0) {
+                solutionDiv.innerHTML = `<p class="font-bold text-red-600">Error: Resistor values must be greater than zero.</p>`;
+                solutionDiv.classList.remove('hidden');
+                return;
+            }
+            
+            const correct_Rn = (R1 * R2) / (R1 + R2);
+            const I_from_V1 = V1 / R1;
+            const In = I_from_V1 + I1;
+
+            solutionDiv.innerHTML = `
+                <h3 class="font-semibold text-lg mb-2">Solution Steps:</h3>
+                <p class="mb-2"><strong>1. Calculate Norton Resistance (Rn):</strong><br>
+                Turn off sources: V1 becomes a short, I1 becomes an open circuit.
+                Looking into terminals a-b, we see R1 in parallel with R2.<br>
+                Rn = (R1 * R2) / (R1 + R2)<br>
+                Rn = (${R1}Ω * ${R2}Ω) / (${R1}Ω + ${R2}Ω) = <strong>${format(correct_Rn)} Ω</strong>
+                </p>
+                <p class="mb-2"><strong>2. Calculate Norton Current (In):</strong><br>
+                Place a short circuit between terminals a and b. In is the current flowing through this short.
+                The short circuit is in parallel with R2, so all current will bypass R2.
+                The total current (In) is the sum of the current from the voltage source branch and the current source I1.<br>
+                Current from V1 branch = V1 / R1 = ${V1}V / ${R1}Ω = ${format(I_from_V1)} A<br>
+                In = (V1 / R1) + I1 = ${format(I_from_V1)} A + ${I1} A = <strong>${format(In)} A</strong>
+                </p>
+                <p class="font-bold mt-4"><strong>Final Result:</strong><br>
+                Norton Current (In) = <span class="text-rose-700 text-xl">${format(In)} A</span><br>
+                Norton Resistance (Rn) = <span class="text-rose-700 text-xl">${format(correct_Rn)} Ω</span>
+                </p>
+            `;
+            solutionDiv.classList.remove('hidden');
+        }
+
+        function solveMesh() {
+            const V1 = getValue('mesh-v1');
+            const V2 = getValue('mesh-v2');
+            const R1 = getValue('mesh-r1');
+            const R2 = getValue('mesh-r2');
+            const R3 = getValue('mesh-r3');
+            const solutionDiv = document.getElementById('mesh-solution');
+
+            if (R1 <= 0 || R2 <= 0 || R3 <= 0) {
+                solutionDiv.innerHTML = `<p class="font-bold text-red-600">Error: Resistor values must be greater than zero.</p>`;
+                solutionDiv.classList.remove('hidden');
+                return;
+            }
+
+            // Using Cramer's rule to solve the system of linear equations:
+            // Eq1: I1*(R1+R2) - I2*R2 = V1
+            // Eq2: -I1*R2 + I2*(R2+R3) = -V2
+            const D = (R1 + R2) * (R2 + R3) - R2 * R2;
+            const D1 = V1 * (R2 + R3) - (-V2) * R2;
+            const D2 = (R1 + R2) * (-V2) - V1 * R2;
+
+            if (D === 0) {
+                solutionDiv.innerHTML = `<p class="font-bold text-red-600">Error: The circuit is unsolvable (determinant is zero).</p>`;
+                solutionDiv.classList.remove('hidden');
+                return;
+            }
+
+            const I1 = D1 / D;
+            const I2 = D2 / D;
+            
+            solutionDiv.innerHTML = `
+                <h3 class="font-semibold text-lg mb-2">Solution Steps:</h3>
+                <p class="mb-2"><strong>1. KVL for Mesh 1 (I1):</strong><br>
+                -V1 + I1*R1 + (I1 - I2)*R2 = 0<br>
+                I1 * (${R1} + ${R2}) - I2 * ${R2} = ${V1}<br>
+                <strong>Eq(1):</strong> I1 * ${format(R1+R2)} - I2 * ${R2} = ${V1}
+                </p>
+                <p class="mb-2"><strong>2. KVL for Mesh 2 (I2):</strong><br>
+                (I2 - I1)*R2 + I2*R3 + V2 = 0<br>
+                -I1 * ${R2} + I2 * (${R2} + ${R3}) = -${V2}<br>
+                <strong>Eq(2):</strong> -I1 * ${R2} + I2 * ${format(R2+R3)} = -${V2}
+                </p>
+                <p class="mb-2"><strong>3. Solving the Equations:</strong><br>
+                Using Cramer's rule or substitution on the two simultaneous equations gives the mesh currents.
+                </p>
+                <p class="font-bold mt-4"><strong>Final Result:</strong><br>
+                Mesh Current I1 = <span class="text-purple-700 text-xl">${format(I1)} A</span><br>
+                Mesh Current I2 = <span class="text-purple-700 text-xl">${format(I2)} A</span>
+                </p>
+            `;
+            solutionDiv.classList.remove('hidden');
+        }
+
+        function solveNodal() {
+            const Vs1 = getValue('nodal-vs1');
+            const Vs2 = getValue('nodal-vs2');
+            const R1 = getValue('nodal-r1');
+            const R2 = getValue('nodal-r2');
+            const R3 = getValue('nodal-r3');
+            const solutionDiv = document.getElementById('nodal-solution');
+
+            if (R1 <= 0 || R2 <= 0 || R3 <= 0) {
+                solutionDiv.innerHTML = `<p class="font-bold text-red-600">Error: Resistor values must be greater than zero.</p>`;
+                solutionDiv.classList.remove('hidden');
+                return;
+            }
+            
+            const term1 = Vs1 / R1;
+            const term2 = Vs2 / R3;
+            const g_total = 1/R1 + 1/R2 + 1/R3;
+
+            const V1 = (term1 + term2) / g_total;
+
+            solutionDiv.innerHTML = `
+                <h3 class="font-semibold text-lg mb-2">Solution Steps:</h3>
+                <p class="mb-2"><strong>1. KCL at Node V1:</strong><br>
+                The sum of currents leaving the node V1 is zero.<br>
+                (V1 - Vs1)/R1 + V1/R2 + (V1 - Vs2)/R3 = 0<br>
+                V1 * (1/R1 + 1/R2 + 1/R3) = Vs1/R1 + Vs2/R3
+                </p>
+                <p class="mb-2"><strong>2. Solving for V1:</strong><br>
+                V1 = (Vs1/R1 + Vs2/R3) / (1/R1 + 1/R2 + 1/R3)<br>
+                V1 = (${format(Vs1)}/${R1} + ${format(Vs2)}/${R3}) / (1/${R1} + 1/${R2} + 1/${R3})<br>
+                V1 = ${format(term1 + term2)} / ${format(g_total)}
+                </p>
+                <p class="font-bold mt-4"><strong>Final Result:</strong><br>
+                Node Voltage V1 = <span class="text-cyan-700 text-xl">${format(V1)} V</span>
+                </p>
+            `;
+            solutionDiv.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
+
